@@ -1,0 +1,402 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Website Nhóm</title>
+
+<style>
+
+:root{
+--bg:#020617;
+--text:white;
+--card:rgba(255,255,255,0.06);
+}
+
+.light{
+--bg:#f1f5f9;
+--text:#020617;
+--card:white;
+}
+
+body{
+margin:0;
+font-family:Arial;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+transition:0.5s;
+}
+
+/* nền tối cinematic */
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle at 20% 30%, rgba(56,189,248,0.15), transparent),
+radial-gradient(circle at 80% 70%, rgba(147,51,234,0.15), transparent),
+#01030a;
+animation:bgMove 18s infinite alternate;
+z-index:-2;
+}
+
+body::after{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:url('https://www.transparenttextures.com/patterns/stardust.png');
+opacity:0.2;
+z-index:-1;
+}
+
+@keyframes bgMove{
+to{transform:translate(-300px,-200px);}
+}
+
+/* parallax */
+.parallax{
+position:fixed;
+width:120%;
+height:120%;
+top:-10%;
+left:-10%;
+z-index:-3;
+background:radial-gradient(circle, rgba(56,189,248,0.1), transparent 70%);
+}
+
+/* NAV */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+padding:15px 30px;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(12px);
+z-index:10;
+}
+
+.btn{
+cursor:pointer;
+background:#38bdf8;
+padding:6px 12px;
+border-radius:10px;
+margin-left:10px;
+}
+
+/* HEADER */
+header{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+}
+
+.title{
+font-size:60px;
+color:#38bdf8;
+text-shadow:0 0 40px #38bdf8;
+}
+
+/* GRID */
+.container{
+max-width:1100px;
+margin:auto;
+padding:80px 20px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+}
+
+/* CARD */
+.card{
+background:var(--card);
+backdrop-filter:blur(20px);
+padding:25px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.1);
+transition:0.4s;
+opacity:0;
+transform:translateY(60px);
+position:relative;
+overflow:hidden;
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.card:hover{
+transform:scale(1.06);
+box-shadow:0 0 80px #38bdf8;
+}
+
+/* ánh sáng chạy */
+.card::after{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(120deg,transparent,rgba(255,255,255,0.4),transparent);
+transition:0.5s;
+}
+
+.card:hover::after{
+left:100%;
+}
+
+h2{color:#38bdf8;}
+h3{color:#7dd3fc;}
+
+footer{
+text-align:center;
+padding:20px;
+}
+
+/* cursor glow */
+.cursor-glow{
+position:fixed;
+width:120px;
+height:120px;
+background:radial-gradient(circle, rgba(56,189,248,0.25), transparent 70%);
+border-radius:50%;
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:999;
+}
+
+/* trail */
+.trail{
+position:fixed;
+width:10px;
+height:10px;
+background:rgba(56,189,248,0.6);
+border-radius:50%;
+pointer-events:none;
+animation:fadeTrail 0.6s linear forwards;
+}
+
+@keyframes fadeTrail{
+to{transform:scale(0);opacity:0;}
+}
+
+/* shockwave */
+.wave{
+position:fixed;
+width:20px;
+height:20px;
+border:2px solid #38bdf8;
+border-radius:50%;
+pointer-events:none;
+animation:waveExpand 0.6s ease-out forwards;
+}
+
+@keyframes waveExpand{
+to{
+width:200px;
+height:200px;
+opacity:0;
+transform:translate(-50%,-50%);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="parallax" id="parallax"></div>
+
+<nav>
+<div>🔥 12C14 GOD</div>
+<div>
+<span class="btn" onclick="toggleMode()">🌗</span>
+<span class="btn" onclick="toggleMusic()">🎵</span>
+</div>
+</nav>
+
+<header>
+<div class="title" id="typing"></div>
+<p>Khôi & Thịnh</p>
+</header>
+
+<div class="container">
+
+<!-- THỊNH -->
+<div class="card">
+
+<p><b>About:</b></p>
+
+<h2>Nguyễn Hoàng Thịnh</h2>
+
+<p>Học sinh cấp 3 tại VTT</p>
+
+<p>
+Tui là Nguyễn Hoàng Thịnh, năm nay 17 tuổi. Tôi là một học sinh cuối cấp 3 và tôi có nguyện vọng được đậu vào trường đại học Phạm Ngọc Thạch. Tôi có sở thích chơi thể thao và thích bánh ngọt
+</p>
+
+<p>
+Ước muốn của tui sau này là sẽ có được một cuộc sống bình dị
+</p>
+
+<p>
+•	Mốt số kĩ năng mà em biết: Pha chế, làm bánh mì (bánh mì mặn)
+</p>
+
+<p>
+•	Ước muốn: có thể học được nhiều kĩ năng mới và tiếp thu được nhiều kiến thức về lĩnh vực mình chọn trong tương lai
+</p>
+
+<h3>Môi trường học tập (lớp tui(</h3>
+
+<p>12C14</p>
+
+<p>Lớp học yêu dấu của tui (chắc z)</p>
+
+<p>
+Lớp 12c14 là một tập thể rất dễ thương và luôn tràn ngập tiếng cười mỗi ngày. Các bạn trong lớp sống hòa đồng, luôn giúp đỡ nhau trong học tập. Không khí lớp lúc nào cũng năng động, sôi nổi từ những giờ thảo luận cho đến các hoạt động phong trào. Đặc biệt, lớp em còn có nhiều siêu sao với thành tích học tập đỉnh chóp, khiến em nhìn vô cũng tự hào. Cha rất yêu quý và trân trọng từng thành viên trong lớp 12C14.
+</p>
+
+<h3>Ưu điểm cá nhân</h3>
+<ul>
+<li>Lạc quan</li>
+<li>Vui vẻ</li>
+<li>Thẳng thắn</li>
+<li>Năng động</li>
+<li>Giao tiếp</li>
+<li>Tự tin</li>
+</ul>
+
+</div>
+
+<!-- KHÔI -->
+<div class="card">
+
+<h2>Nguyễn Đình Khôi</h2>
+<p><b>Học sinh lớp 12C14 – Trường THPT Võ Trường Toản</b></p>
+
+<p>
+Tôi là Nguyễn Đình Khôi, hiện đang là học sinh lớp 12C14 của Trường THPT Võ Trường Toản. Tôi là một học sinh cuối cấp với định hướng rõ ràng cho tương lai và mong muốn được tiếp tục học tập trong môi trường đại học phù hợp với năng lực và sở thích của bản thân.
+</p>
+
+<p>
+Tôi là người có tính cách lạc quan, vui vẻ và năng động. Trong cuộc sống cũng như học tập, tôi luôn giữ tinh thần tích cực, thẳng thắn và sẵn sàng giao tiếp, hợp tác với mọi người xung quanh. Tôi tin rằng sự tự tin và khả năng hòa nhập là những yếu tố quan trọng giúp tôi phát triển bản thân.
+</p>
+
+<p>
+Về sở thích, tôi yêu thích <b>đá banh và nấu ăn</b>. Những hoạt động này giúp tôi giải tỏa căng thẳng, đồng thời rèn luyện sức khỏe và phát triển sự sáng tạo trong cuộc sống. Ngoài ra, tôi cũng có kỹ năng pha chế – một kỹ năng giúp tôi trở nên linh hoạt và có thể thích nghi với nhiều môi trường khác nhau.
+</p>
+
+<p>
+Mục tiêu của tôi trong tương lai là không ngừng học hỏi, trau dồi thêm nhiều kỹ năng mới và tích lũy kiến thức chuyên sâu trong lĩnh vực mình lựa chọn. Tôi mong muốn xây dựng cho bản thân một cuộc sống ổn định, bình dị nhưng có ý nghĩa.
+</p>
+
+<h3>Môi trường học tập</h3>
+<p>
+Lớp 12C14 là một tập thể đoàn kết, thân thiện và luôn tràn ngập tiếng cười. Các thành viên trong lớp luôn hỗ trợ nhau trong học tập cũng như trong các hoạt động chung. Không khí lớp học năng động, sôi nổi, đặc biệt có nhiều bạn đạt thành tích cao, tạo động lực để tôi cố gắng hơn mỗi ngày. Tôi rất trân trọng và tự hào khi là một phần của tập thể này.
+</p>
+
+<h3>Ưu điểm cá nhân</h3>
+<ul>
+<li>Lạc quan, vui vẻ</li>
+<li>Năng động, nhiệt tình</li>
+<li>Thẳng thắn, trung thực</li>
+<li>Tự tin trong giao tiếp</li>
+<li>Có tinh thần học hỏi và phát triển bản thân</li>
+</ul>
+
+</div>
+
+</div>
+
+<footer>
+🚀 2026 - Nhóm 12C14
+</footer>
+
+<audio id="music" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3">
+</audio>
+
+<script>
+
+/* dark mode */
+function toggleMode(){
+document.body.classList.toggle("light");
+}
+
+/* music */
+let music=document.getElementById("music");
+function toggleMusic(){
+music.paused ? music.play() : music.pause();
+}
+
+/* typing */
+let text="🔥 Website Nhóm 12C14 🔥";
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text[i];
+i++;
+setTimeout(type,50);
+}
+}
+type();
+
+/* scroll */
+let cards=document.querySelectorAll(".card");
+window.addEventListener("scroll",()=>{
+cards.forEach(c=>{
+if(c.getBoundingClientRect().top < window.innerHeight-100){
+c.classList.add("show");
+}
+});
+});
+
+/* cursor + ultra effects */
+let glow=document.createElement("div");
+glow.className="cursor-glow";
+document.body.appendChild(glow);
+
+let parallax=document.getElementById("parallax");
+
+document.addEventListener("mousemove",e=>{
+glow.style.left=e.clientX+"px";
+glow.style.top=e.clientY+"px";
+
+/* trail */
+let t=document.createElement("div");
+t.className="trail";
+t.style.left=e.clientX+"px";
+t.style.top=e.clientY+"px";
+document.body.appendChild(t);
+setTimeout(()=>t.remove(),600);
+
+/* parallax */
+let x=(e.clientX/window.innerWidth -0.5)*30;
+let y=(e.clientY/window.innerHeight -0.5)*30;
+parallax.style.transform=`translate(${x}px,${y}px)`;
+
+});
+
+/* click shockwave */
+document.addEventListener("click",e=>{
+let w=document.createElement("div");
+w.className="wave";
+w.style.left=e.clientX+"px";
+w.style.top=e.clientY+"px";
+document.body.appendChild(w);
+setTimeout(()=>w.remove(),600);
+});
+
+</script>
+
+</body>
+</html>
